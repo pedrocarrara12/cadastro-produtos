@@ -1,0 +1,241 @@
+:root {
+    --bg: #f4f6f8;
+    --ink: #1f2933;
+    --muted: #667085;
+    --panel: #ffffff;
+    --line: #d9e2ec;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success-bg: #dcfce7;
+    --success-fg: #166534;
+    --warn-bg: #fff7ed;
+    --warn-fg: #9a3412;
+    --danger-bg: #fee2e2;
+    --danger-fg: #991b1b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.app-shell {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0;
+}
+
+.app-shell.narrow {
+    width: min(860px, calc(100% - 32px));
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.metric,
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(31, 41, 51, .06);
+}
+
+.metric {
+    padding: 18px;
+}
+
+.metric span {
+    display: block;
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+.metric strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.panel {
+    padding: 18px;
+}
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.product-table {
+    margin-bottom: 0;
+}
+
+.product-table th {
+    color: var(--muted);
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.product-table td {
+    border-color: #edf2f7;
+    vertical-align: middle;
+}
+
+.product-table small {
+    display: block;
+    max-width: 360px;
+    color: var(--muted);
+}
+
+.status-badge,
+.stock {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.status-active {
+    background: var(--success-bg);
+    color: var(--success-fg);
+}
+
+.status-inactive {
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+}
+
+.status-discontinued,
+.stock-empty {
+    background: var(--danger-bg);
+    color: var(--danger-fg);
+}
+
+.stock {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.actions {
+    min-width: 160px;
+}
+
+.actions form {
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.empty-state {
+    padding: 42px 16px !important;
+    color: var(--muted);
+    text-align: center;
+}
+
+.pagination-row,
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.pagination-row span {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.product-form .form-label {
+    color: #344054;
+    font-weight: 700;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+@media (max-width: 860px) {
+    .topbar,
+    .toolbar {
+        align-items: stretch;
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .app-shell {
+        width: min(100% - 20px, 1180px);
+        padding: 18px 0;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 12px;
+    }
+
+    .form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .btn,
+    .topbar .btn {
+        width: 100%;
+    }
+}
